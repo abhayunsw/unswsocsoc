@@ -1,4 +1,5 @@
 import { useAuth } from '../context/AuthContext'
+import MediaModal from './MediaModal.jsx'
 
 const TZ = 'Australia/Sydney'
 
@@ -24,63 +25,16 @@ export default function EventDetailModal({ event, onClose, onEdit, onDelete, onO
   const hasViewer = Boolean(event.question_json) && released
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center md:p-6"
-      onClick={onClose}
+    <MediaModal
+      src={event.image_url}
+      alt={event.title}
+      label={event.title}
+      fallback="Φ"
+      ratio={4 / 5}
+      maxHeight={760}
+      onClose={onClose}
     >
-      {/*
-        Mobile:  full-screen, single column, vertically scrollable
-        Desktop: two-column row, fixed 85vh height, image left / details right
-      */}
-      <div
-        className="
-          relative bg-[#080808] border border-white/10
-          w-full h-full overflow-y-auto
-          md:h-[85vh] md:max-w-[900px] md:overflow-hidden md:flex md:flex-row
-        "
-        onClick={e => e.stopPropagation()}
-      >
-
-        {/* ── Close button — always top-right of the whole modal ── */}
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          className="
-            absolute top-4 right-4 z-20
-            font-sans text-[10px] tracking-widest uppercase
-            text-shade1 hover:text-secondary
-            bg-black/80 border border-white/10 hover:border-secondary/30
-            px-3 py-1.5 transition-all duration-200
-          "
-        >
-          ✕
-        </button>
-
-        {/* ── LEFT: poster image ── */}
-        {/*
-          Mobile:  full width, aspect-[3/4] portrait
-          Desktop: 55% width, fills full modal height via object-cover
-        */}
-        <div className="w-full aspect-[3/4] flex-shrink-0 overflow-hidden md:w-[55%] md:aspect-auto md:h-full">
-          {event.image_url ? (
-            <img
-              src={event.image_url}
-              alt={event.title}
-              className="w-full h-full object-contain object-center"
-            />
-          ) : (
-            <div className="w-full h-full bg-shade2/40 flex items-center justify-center">
-              <span className="font-serif text-8xl text-shade1/20 italic select-none">Φ</span>
-            </div>
-          )}
-        </div>
-
-        {/* ── RIGHT: event details ── */}
-        {/*
-          Desktop: scrollable flex column, padded, fills remaining width
-          Mobile:  normal flow, padding, stacks below the image
-        */}
-        <div className="flex flex-col gap-5 px-6 py-8 md:flex-1 md:overflow-y-auto md:px-8 md:py-8">
+        <div className="flex flex-col gap-5 px-6 py-8 lg:px-8 lg:min-h-full">
 
           {/* Week · Type badge */}
           <div className="flex gap-2 flex-wrap pr-10">
@@ -200,7 +154,6 @@ export default function EventDetailModal({ event, onClose, onEdit, onDelete, onO
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </MediaModal>
   )
 }

@@ -160,7 +160,7 @@ export default function DiscussionViewer({ event, onClose }) {
                   </p>
                   {t.source && (
                     <footer className="font-display text-[10px] tracking-[0.25em] text-shade1 uppercase mt-3">
-                      — {t.source}
+                      {t.source}
                     </footer>
                   )}
                 </blockquote>

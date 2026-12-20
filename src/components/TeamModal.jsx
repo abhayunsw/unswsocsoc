@@ -166,7 +166,7 @@ export default function TeamModal({ onClose, onSaved, member = null }) {
           {/* Photo */}
           <div>
             <label className={labelClass}>
-              Photo{isEdit && member.photo_url ? ' — leave blank to keep existing' : ''}
+              Photo{isEdit && member.photo_url ? ' (leave blank to keep the current one)' : ''}
             </label>
             <input
               type="file"

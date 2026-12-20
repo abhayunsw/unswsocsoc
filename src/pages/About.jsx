@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import TeamCard from '../components/TeamCard.jsx'
 import TeamModal from '../components/TeamModal.jsx'
 import TeamMemberModal from '../components/TeamMemberModal.jsx'
-import heroBanner from '../assets/banner-school-of-athens.jpg'
+import HeroSocrates from '../components/about/HeroSocrates.jsx'
 
 const ADMIN_EMAIL = 'abhayunsw@gmail.com'
 
@@ -34,24 +34,10 @@ export default function About() {
   }
 
   return (
-    <div className="min-h-screen pt-20">
+    <div className="min-h-screen">
 
-      {/* ── Header image strip ──────────────────── */}
-      <div className="relative h-64 md:h-80 overflow-hidden">
-        <img
-          src={heroBanner}
-          alt="School of Athens"
-          className="w-full h-full object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-        <div className="absolute inset-0 flex items-end px-6 md:px-12 pb-12 max-w-7xl mx-auto">
-          <div>
-            <p className="font-display text-[11px] tracking-[0.35em] text-accent uppercase mb-2">UNSW Arc Club</p>
-            <h1 className="font-serif text-5xl md:text-6xl text-secondary">About Us</h1>
-          </div>
-        </div>
-      </div>
+      {/* ── The Last Lesson (pinned parallax) ───── */}
+      <HeroSocrates />
 
       {/* ── Mission ─────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 border-b border-white/10">
@@ -61,7 +47,7 @@ export default function About() {
             <h2 className="font-serif text-3xl md:text-4xl text-secondary italic leading-snug mb-6">
               "The unexamined life is not worth living."
             </h2>
-            <p className="font-sans text-xs tracking-[0.2em] text-shade1 uppercase mb-2">— Socrates</p>
+            <p className="font-sans text-xs tracking-[0.2em] text-shade1 uppercase mb-2">Socrates</p>
           </div>
 
           <div className="flex flex-col gap-5">

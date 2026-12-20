@@ -94,7 +94,7 @@ export default function Events() {
             <p className="font-serif text-lg text-shade1 italic max-w-xl">
               {isBetween && selectedTerm === termState.currentTerm
                 ? `A term of questions, in full. Browse everything we discussed in ${termState.currentTerm}.`
-                : 'Join us each week as we tackle a new question. No experience in philosophy required — only curiosity.'}
+                : 'Join us each week as we tackle a new question. No experience in philosophy needed, just curiosity.'}
             </p>
           </div>
 

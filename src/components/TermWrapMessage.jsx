@@ -17,7 +17,7 @@ export default function TermWrapMessage({ currentTerm, nextTerm, variant = 'full
       <div className="bg-primary text-center py-16 px-6">
         {label}
         <p className="font-serif text-xl md:text-2xl text-secondary/80 italic leading-relaxed max-w-2xl mx-auto">
-          {currentTerm} has come to a close — thank you to all who gathered and questioned.
+          That's {currentTerm} done. Thanks to everyone who came along and argued with us.
         </p>
         <p className="font-serif text-lg text-shade1 mt-4">
           We'll see you in {nextTerm}.
@@ -37,7 +37,7 @@ export default function TermWrapMessage({ currentTerm, nextTerm, variant = 'full
       <p className="font-serif text-lg md:text-xl text-secondary/70 leading-relaxed max-w-2xl mx-auto mb-12">
         Another term of Socratic dialogue comes to an end.
         <br />
-        We'll see you in {nextTerm} — until then, the questions remain open.
+        See you in {nextTerm}. Until then, keep asking.
       </p>
 
       <div className="flex flex-wrap gap-4 justify-center">

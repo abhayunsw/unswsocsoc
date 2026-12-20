@@ -10,10 +10,18 @@ export default function Navbar() {
   const { user, signOut } = useAuth()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
+    // Stay transparent over a pinned parallax hero, but turn solid before a
+    // 'flood' hero ends in white so the links never vanish into it
+    const onScroll = () => {
+      const hero = document.querySelector('[data-pinned-hero]')
+      const edge = hero?.dataset.pinnedHero === 'flood' ? window.innerHeight * 1.4 : window.innerHeight + 10
+      const overHero = hero && hero.getBoundingClientRect().bottom > edge
+      setScrolled(window.scrollY > 40 && !overHero)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [location.pathname])
 
   useEffect(() => setMenuOpen(false), [location])
 

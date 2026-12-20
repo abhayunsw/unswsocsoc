@@ -334,7 +334,7 @@ export default function AddEventModal({ onClose, onEventAdded, event = null }) {
 
           <div>
             <label className={labelClass}>
-              Event Image{isEdit && event.image_url ? ' — leave blank to keep existing' : ''}
+              Event Image{isEdit && event.image_url ? ' (leave blank to keep the current one)' : ''}
             </label>
             <input
               type="file"
@@ -351,7 +351,7 @@ export default function AddEventModal({ onClose, onEventAdded, event = null }) {
 
           <div>
             <label className={labelClass}>
-              Discussion Questions (PDF or DOCX){isEdit && event.question_doc ? ' — leave blank to keep existing' : ''}
+              Discussion Questions (PDF or DOCX){isEdit && event.question_doc ? ' (leave blank to keep the current one)' : ''}
             </label>
             <input
               type="file"
@@ -373,7 +373,7 @@ export default function AddEventModal({ onClose, onEventAdded, event = null }) {
 
             {parseError && (
               <p className="font-sans text-xs text-red-400 tracking-wide mt-3">
-                {parseError} — the file will still upload for download, but the
+                {parseError}. The file will still upload for download, but the
                 in-site viewer won't be available.
               </p>
             )}
